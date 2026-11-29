@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Riwayat Prediksi')
-@section('page_title', 'Riwayat & Log Pengujian Prediksi')
+@section('title', 'Riwayat Klasifikasi')
+@section('page_title', 'Riwayat & Log Pengujian Klasifikasi')
 
 @section('content')
 <div class="space-y-6">
@@ -23,7 +23,7 @@
 
         <div class="flex items-center gap-2">
             @if($activeModel)
-                <form action="{{ route('prediction.batch') }}" method="POST" onsubmit="return confirm('Jalankan prediksi otomatis untuk semua data pengujian (testing) di database?');">
+                <form action="{{ route('prediction.batch') }}" method="POST" onsubmit="return confirm('Jalankan klasifikasi otomatis untuk semua data pengujian (testing) di database?');">
                     @csrf
                     <button type="submit" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition">
                         <!-- Heroicon: play-circle -->
@@ -37,7 +37,7 @@
             @endif
 
             @if($predictions->total() > 0)
-                <form action="{{ route('prediction.reset') }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus seluruh log riwayat prediksi?');">
+                <form action="{{ route('prediction.reset') }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus seluruh log riwayat klasifikasi?');">
                     @csrf
                     <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs font-semibold text-rose-600 hover:bg-rose-50 transition" title="Bersihkan Riwayat">
                         <svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -59,7 +59,7 @@
         </div>
     </div>
 
-    <!-- Table Riwayat Prediksi -->
+    <!-- Table Riwayat Klasifikasi -->
     <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
         <div class="p-6 border-b border-gray-100">
             <h3 class="text-base font-bold text-gray-900">Log Hasil Klasifikasi</h3>
@@ -75,7 +75,7 @@
                         <th class="py-3.5 px-4 font-semibold">Pendidikan</th>
                         <th class="py-3.5 px-4 font-semibold">Pekerjaan</th>
                         <th class="py-3.5 px-4 font-semibold">Pendapatan</th>
-                        <th class="py-3.5 px-4 font-semibold">Hasil Prediksi</th>
+                        <th class="py-3.5 px-4 font-semibold">Hasil Klasifikasi</th>
                         <th class="py-3.5 px-4 font-semibold">Tingkat Keyakinan</th>
                         <th class="py-3.5 px-4 font-semibold">Model Digunakan</th>
                         <th class="py-3.5 px-6 font-semibold text-right">Aksi</th>
@@ -111,7 +111,7 @@
                                        class="px-3 py-1.5 rounded-xl bg-gray-50 text-gray-700 font-semibold hover:bg-gray-100 transition">
                                         Detail Voting
                                     </a>
-                                    <form action="{{ route('prediction.destroy', $p) }}" method="POST" onsubmit="return confirm('Hapus riwayat prediksi ini?');">
+                                    <form action="{{ route('prediction.destroy', $p) }}" method="POST" onsubmit="return confirm('Hapus riwayat klasifikasi ini?');">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="p-1.5 text-gray-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition">
@@ -126,7 +126,7 @@
                     @empty
                         <tr>
                             <td colspan="9" class="py-12 text-center text-gray-400">
-                                Belum ada riwayat prediksi yang dijalankan.
+                                Belum ada riwayat klasifikasi yang dijalankan.
                             </td>
                         </tr>
                     @endforelse

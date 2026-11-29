@@ -105,7 +105,7 @@
                         <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                         </svg>
-                        <span><strong>Majority Voting:</strong> Hasil prediksi agregat diambil dari suara terbanyak seluruh pohon.</span>
+                        <span><strong>Majority Voting:</strong> Hasil klasifikasi agregat diambil dari suara terbanyak seluruh pohon.</span>
                     </li>
                 </ul>
             </div>

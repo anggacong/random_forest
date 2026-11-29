@@ -132,7 +132,7 @@
                             <thead>
                                 <tr>
                                     <th class="p-3 bg-transparent"></th>
-                                    <th colspan="2" class="p-2.5 bg-gray-100 rounded-t-2xl font-bold text-gray-900 uppercase tracking-wider">Prediksi Model</th>
+                                    <th colspan="2" class="p-2.5 bg-gray-100 rounded-t-2xl font-bold text-gray-900 uppercase tracking-wider">Klasifikasi Model</th>
                                 </tr>
                                 <tr class="border-b border-gray-100 text-gray-600">
                                     <th class="p-3 text-left font-bold text-gray-900 uppercase">Aktual Data</th>
@@ -173,7 +173,7 @@
                             <span class="font-bold text-gray-900 text-sm">{{ $confusionMatrix['total'] }} Kasus</span>
                         </div>
                         <div>
-                            <span class="text-gray-400 block text-[11px]">Prediksi Akurat:</span>
+                            <span class="text-gray-400 block text-[11px]">Klasifikasi Akurat:</span>
                             <span class="font-bold text-emerald-700 text-sm">{{ $confusionMatrix['correct'] }} Kasus</span>
                         </div>
                     </div>
@@ -198,7 +198,7 @@
                                 <span>{{ $confusionMatrix['accuracy'] ?? 0 }}%</span>
                             </div>
                             <p class="text-gray-500 text-[11px] font-mono">Formula: (TP + TN) / (TP + TN + FP + FN)</p>
-                            <p class="text-gray-500 text-[11px] mt-1">Mengukur rasio kebenaran prediksi klasifikasi secara menyeluruh.</p>
+                            <p class="text-gray-500 text-[11px] mt-1">Mengukur rasio kebenaran klasifikasi secara menyeluruh.</p>
                         </div>
 
                         <!-- Presisi -->
@@ -208,7 +208,7 @@
                                 <span>{{ $confusionMatrix['precision'] ?? 0 }}%</span>
                             </div>
                             <p class="text-gray-500 text-[11px] font-mono">Formula: TP / (TP + FP)</p>
-                            <p class="text-gray-500 text-[11px] mt-1">Tingkat akurasi saat sistem memprediksi bahwa kasus tersebut akan bercerai.</p>
+                            <p class="text-gray-500 text-[11px] mt-1">Tingkat akurasi saat sistem mengklasifikasi bahwa kasus tersebut akan bercerai.</p>
                         </div>
 
                         <!-- Recall -->
@@ -241,7 +241,204 @@
 
         </div>
 
-        <!-- Tabel Detail Hasil Prediksi Kasus Per Baris -->
+        <!-- Tabel Rincian Metrik Evaluasi -->
+        @if($confusionMatrix)
+        @php
+            $m = $confusionMatrix['matrix'];
+            $acc_num   = $m['TP'] + $m['TN'];
+            $acc_den   = $m['TP'] + $m['TN'] + $m['FP'] + $m['FN'];
+            $prec_num  = $m['TP'];
+            $prec_den  = $m['TP'] + $m['FP'];
+            $rec_num   = $m['TP'];
+            $rec_den   = $m['TP'] + $m['FN'];
+            $spec_num  = $m['TN'];
+            $spec_den  = $m['TN'] + $m['FP'];
+
+            $acc_pct   = $confusionMatrix['accuracy'];
+            $prec_pct  = $confusionMatrix['precision'];
+            $rec_pct   = $confusionMatrix['recall'];
+            $f1_pct    = $confusionMatrix['f1_score'];
+            $spec_pct  = $spec_den > 0 ? round($m['TN'] / $spec_den * 100, 2) : 0;
+            $macro_avg = round(($acc_pct + $prec_pct + $rec_pct + $f1_pct + $spec_pct) / 5, 2);
+
+            $interpret = fn($pct) => $pct >= 80 ? ['Sangat Baik','text-emerald-700','bg-emerald-50']
+                                   : ($pct >= 60 ? ['Baik','text-blue-700','bg-blue-50']
+                                   : ($pct >= 40 ? ['Cukup','text-amber-700','bg-amber-50']
+                                   : ['Kurang','text-rose-700','bg-rose-50']));
+        @endphp
+
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border border-gray-100 shadow-sm">
+            <div class="mb-5">
+                <h3 class="text-base font-bold text-gray-900">Tabel Rincian Metrik Evaluasi</h3>
+                <p class="text-xs text-gray-400 mt-0.5">Ringkasan lengkap semua metrik kinerja model beserta nilai perhitungan dan persentase</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left">
+                    <thead>
+                        <tr class="bg-gray-50 border border-gray-100 text-gray-500 uppercase tracking-wider text-[11px]">
+                            <th class="py-3 px-4 font-semibold rounded-tl-xl w-6">No</th>
+                            <th class="py-3 px-4 font-semibold">Metrik</th>
+                            <th class="py-3 px-4 font-semibold">Kelas</th>
+                            <th class="py-3 px-4 font-semibold text-center">Nilai Perhitungan</th>
+                            <th class="py-3 px-4 font-semibold text-center">Persentase (%)</th>
+                            <th class="py-3 px-4 font-semibold">Rumus</th>
+                            <th class="py-3 px-4 font-semibold rounded-tr-xl text-center">Interpretasi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+
+                        {{-- 1: Akurasi --}}
+                        @php [$label, $tc, $bc] = $interpret($acc_pct); @endphp
+                        <tr class="hover:bg-gray-50/60 transition">
+                            <td class="py-3.5 px-4 text-gray-400 font-medium">1</td>
+                            <td class="py-3.5 px-4">
+                                <span class="font-bold text-gray-900">Akurasi</span>
+                                <span class="block text-[11px] text-gray-400 font-normal">Accuracy</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-gray-500 italic text-[11px]">Semua Kelas</td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="font-mono font-semibold text-gray-900">{{ $acc_num }} / {{ $acc_den }}</span>
+                                <span class="block text-[10px] text-gray-400">(TP+TN) / Total</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="text-lg font-extrabold text-gray-900">{{ $acc_pct }}%</span>
+                            </td>
+                            <td class="py-3.5 px-4 font-mono text-gray-500 text-[11px]">(TP+TN) / (TP+TN+FP+FN)</td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold {{ $bc }} {{ $tc }}">{{ $label }}</span>
+                            </td>
+                        </tr>
+
+                        {{-- 2: Presisi --}}
+                        @php [$label, $tc, $bc] = $interpret($prec_pct); @endphp
+                        <tr class="hover:bg-gray-50/60 transition">
+                            <td class="py-3.5 px-4 text-gray-400 font-medium">2</td>
+                            <td class="py-3.5 px-4">
+                                <span class="font-bold text-gray-900">Presisi</span>
+                                <span class="block text-[11px] text-gray-400 font-normal">Precision</span>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700">Cerai (+)</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="font-mono font-semibold text-gray-900">{{ $prec_num }} / {{ $prec_den > 0 ? $prec_den : 0 }}</span>
+                                <span class="block text-[10px] text-gray-400">TP / (TP+FP)</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="text-lg font-extrabold text-gray-900">{{ $prec_pct }}%</span>
+                            </td>
+                            <td class="py-3.5 px-4 font-mono text-gray-500 text-[11px]">TP / (TP + FP)</td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold {{ $bc }} {{ $tc }}">{{ $label }}</span>
+                            </td>
+                        </tr>
+
+                        {{-- 3: Recall --}}
+                        @php [$label, $tc, $bc] = $interpret($rec_pct); @endphp
+                        <tr class="hover:bg-gray-50/60 transition">
+                            <td class="py-3.5 px-4 text-gray-400 font-medium">3</td>
+                            <td class="py-3.5 px-4">
+                                <span class="font-bold text-gray-900">Recall</span>
+                                <span class="block text-[11px] text-gray-400 font-normal">Sensitivitas</span>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700">Cerai (+)</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="font-mono font-semibold text-gray-900">{{ $rec_num }} / {{ $rec_den > 0 ? $rec_den : 0 }}</span>
+                                <span class="block text-[10px] text-gray-400">TP / (TP+FN)</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="text-lg font-extrabold text-gray-900">{{ $rec_pct }}%</span>
+                            </td>
+                            <td class="py-3.5 px-4 font-mono text-gray-500 text-[11px]">TP / (TP + FN)</td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold {{ $bc }} {{ $tc }}">{{ $label }}</span>
+                            </td>
+                        </tr>
+
+                        {{-- 4: F1-Score --}}
+                        @php [$label, $tc, $bc] = $interpret($f1_pct); @endphp
+                        <tr class="hover:bg-gray-50/60 transition">
+                            <td class="py-3.5 px-4 text-gray-400 font-medium">4</td>
+                            <td class="py-3.5 px-4">
+                                <span class="font-bold text-gray-900">F1-Score</span>
+                                <span class="block text-[11px] text-gray-400 font-normal">Harmonic Mean</span>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-50 text-rose-700">Cerai (+)</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="font-mono text-gray-500 text-[11px]">2×(P×R)/(P+R)</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="text-lg font-extrabold text-gray-900">{{ $f1_pct }}%</span>
+                            </td>
+                            <td class="py-3.5 px-4 font-mono text-gray-500 text-[11px]">2×(P×R) / (P+R)</td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold {{ $bc }} {{ $tc }}">{{ $label }}</span>
+                            </td>
+                        </tr>
+
+                        {{-- 5: Spesifisitas --}}
+                        @php [$label, $tc, $bc] = $interpret($spec_pct); @endphp
+                        <tr class="hover:bg-gray-50/60 transition">
+                            <td class="py-3.5 px-4 text-gray-400 font-medium">5</td>
+                            <td class="py-3.5 px-4">
+                                <span class="font-bold text-gray-900">Spesifisitas</span>
+                                <span class="block text-[11px] text-gray-400 font-normal">Specificity</span>
+                            </td>
+                            <td class="py-3.5 px-4">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-700">Tidak Cerai (−)</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="font-mono font-semibold text-gray-900">{{ $spec_num }} / {{ $spec_den > 0 ? $spec_den : 0 }}</span>
+                                <span class="block text-[10px] text-gray-400">TN / (TN+FP)</span>
+                            </td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="text-lg font-extrabold text-gray-900">{{ $spec_pct }}%</span>
+                            </td>
+                            <td class="py-3.5 px-4 font-mono text-gray-500 text-[11px]">TN / (TN + FP)</td>
+                            <td class="py-3.5 px-4 text-center">
+                                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold {{ $bc }} {{ $tc }}">{{ $label }}</span>
+                            </td>
+                        </tr>
+
+                        {{-- Rata-rata Macro Avg --}}
+                        @php [$label, $tc, $bc] = $interpret($macro_avg); @endphp
+                        <tr class="bg-gray-900 text-white">
+                            <td class="py-4 px-4 text-gray-500 font-medium rounded-bl-xl">—</td>
+                            <td class="py-4 px-4" colspan="2">
+                                <span class="font-extrabold text-white text-sm">Rata-rata (Macro Avg)</span>
+                                <span class="block text-[11px] text-gray-400 font-normal">Rata-rata dari 5 metrik evaluasi</span>
+                            </td>
+                            <td class="py-4 px-4 text-center">
+                                <span class="text-[10px] text-gray-400 font-mono">(Akurasi+Presisi+Recall+F1+Spesifisitas) / 5</span>
+                            </td>
+                            <td class="py-4 px-4 text-center">
+                                <span class="text-2xl font-extrabold text-white">{{ $macro_avg }}%</span>
+                            </td>
+                            <td class="py-4 px-4 text-gray-400 text-[11px] font-mono">Avg(Acc, P, R, F1, Spec)</td>
+                            <td class="py-4 px-4 text-center rounded-br-xl">
+                                <span class="px-3 py-1 rounded-lg text-[11px] font-bold {{ $bc }} {{ $tc }}">{{ $label }}</span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-3 text-[11px]">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold">≥ 80% — Sangat Baik</span>
+                <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-semibold">60–79% — Baik</span>
+                <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-semibold">40–59% — Cukup</span>
+                <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-semibold">&lt; 40% — Kurang</span>
+            </div>
+        </div>
+        @endif
+
+        <!-- Tabel Detail Hasil Klasifikasi Kasus Per Baris -->
         @if($confusionMatrix && count($confusionMatrix['details']) > 0)
             <div class="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
                 <div class="p-6 border-b border-gray-100 flex items-center justify-between">
@@ -264,7 +461,7 @@
                                 <th class="py-3 px-4 font-semibold">Pekerjaan</th>
                                 <th class="py-3 px-4 font-semibold">Pendapatan</th>
                                 <th class="py-3 px-4 font-semibold">Status Aktual</th>
-                                <th class="py-3 px-4 font-semibold">Prediksi RF</th>
+                                <th class="py-3 px-4 font-semibold">Klasifikasi RF</th>
                                 <th class="py-3 px-4 font-semibold">Keyakinan</th>
                                 <th class="py-3 px-6 font-semibold text-right">Kesesuaian</th>
                             </tr>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Uji Prediksi')
-@section('page_title', 'Uji Prediksi Kasus Baru')
+@section('title', 'Uji Klasifikasi')
+@section('page_title', 'Uji Klasifikasi Kasus Baru')
 
 @section('content')
 <div class="max-w-2xl mx-auto">
@@ -10,10 +10,10 @@
         <!-- Header Info -->
         <div class="mb-6 pb-4 border-b border-gray-100 flex items-center justify-between">
             <div>
-                <h2 class="text-base font-bold text-gray-900">Input Data Kasus untuk Prediksi</h2>
+                <h2 class="text-base font-bold text-gray-900">Input Data Kasus untuk Klasifikasi</h2>
                 <p class="text-xs text-gray-400 mt-0.5">Klasifikasikan potensi status pernikahan menggunakan model Random Forest</p>
             </div>
-            <a href="{{ route('prediction.index') }}" class="text-xs font-semibold text-gray-500 hover:text-gray-900">&larr; Riwayat Prediksi</a>
+            <a href="{{ route('prediction.index') }}" class="text-xs font-semibold text-gray-500 hover:text-gray-900">&larr; Riwayat Klasifikasi</a>
         </div>
 
         @if(!$activeModel)
@@ -25,7 +25,7 @@
                     Belum Ada Model Random Forest yang Aktif
                 </div>
                 <p class="text-amber-800">
-                    Silakan lakukan pelatihan model terlebih dahulu di menu <strong>Model & Training</strong> sebelum menjalankan klasifikasi prediksi.
+                    Silakan lakukan pelatihan model terlebih dahulu di menu <strong>Model & Training</strong> sebelum menjalankan klasifikasi.
                 </p>
                 <div class="mt-4">
                     <a href="{{ route('model.index') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-900 text-white font-semibold">
@@ -94,7 +94,7 @@
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
                         </svg>
-                        Jalankan Klasifikasi Prediksi
+                        Jalankan Klasifikasi
                     </button>
                 </div>
             </form>

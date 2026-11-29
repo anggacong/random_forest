@@ -63,7 +63,7 @@ class PredictionController extends Controller
         ]);
 
         return redirect()->route('prediction.show', $prediction)
-            ->with('success', 'Prediksi berhasil!');
+            ->with('success', 'Klasifikasi berhasil!');
     }
 
     public function show(Prediction $prediction)
@@ -78,7 +78,7 @@ class PredictionController extends Controller
         $prediction->delete();
 
         return redirect()->route('prediction.index')
-            ->with('success', 'Prediksi berhasil dihapus!');
+            ->with('success', 'Hasil klasifikasi berhasil dihapus!');
     }
 
     public function reset()
@@ -86,11 +86,11 @@ class PredictionController extends Controller
         Prediction::truncate();
 
         return redirect()->route('prediction.index')
-            ->with('success', 'Semua riwayat prediksi berhasil dibersihkan!');
+            ->with('success', 'Semua riwayat klasifikasi berhasil dibersihkan!');
     }
 
     /**
-     * Prediksi batch untuk semua data testing.
+     * Klasifikasi batch untuk semua data testing.
      */
     public function batchPredict(Request $request)
     {
@@ -134,6 +134,6 @@ class PredictionController extends Controller
         }
 
         return redirect()->route('prediction.index')
-            ->with('success', count($results) . ' data testing berhasil diprediksi!');
+            ->with('success', count($results) . ' data testing berhasil diklasifikasi!');
     }
 }

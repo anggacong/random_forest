@@ -41,7 +41,7 @@
             <p class="text-3xl font-extrabold text-gray-900 mt-2">
                 {{ $confusionMatrix ? $confusionMatrix['precision'] . '%' : 'N/A' }}
             </p>
-            <p class="text-[11px] text-gray-400 mt-1">Ketepatan prediksi kelas Cerai</p>
+            <p class="text-[11px] text-gray-400 mt-1">Ketepatan klasifikasi kelas Cerai</p>
         </div>
 
         <!-- Recall -->
@@ -69,7 +69,7 @@
         <!-- Confusion Matrix Table -->
         <div class="p-6 sm:p-8 rounded-3xl bg-white border border-gray-100 shadow-sm">
             <h3 class="text-base font-bold text-gray-900 mb-1">Confusion Matrix (Data Pengujian)</h3>
-            <p class="text-xs text-gray-400 mb-6">Tabel perbandingan nilai aktual dan hasil prediksi ensemble Random Forest</p>
+            <p class="text-xs text-gray-400 mb-6">Tabel perbandingan nilai aktual dan hasil klasifikasi ensemble Random Forest</p>
 
             @if($confusionMatrix)
                 <div class="overflow-x-auto">
@@ -77,7 +77,7 @@
                         <thead>
                             <tr>
                                 <th class="p-3 bg-transparent"></th>
-                                <th colspan="2" class="p-2 bg-gray-100 rounded-t-xl font-bold text-gray-900 uppercase tracking-wider">Prediksi Model</th>
+                                <th colspan="2" class="p-2 bg-gray-100 rounded-t-xl font-bold text-gray-900 uppercase tracking-wider">Klasifikasi Model</th>
                             </tr>
                             <tr class="text-gray-500 border-b border-gray-100">
                                 <th class="p-3 text-left font-bold text-gray-900 uppercase">Aktual Data</th>
@@ -114,7 +114,7 @@
 
                 <div class="mt-4 p-4 rounded-xl bg-gray-50 border border-gray-100 text-xs text-gray-600 flex justify-between">
                     <span>Total Sampel Uji: <strong>{{ $confusionMatrix['total'] }}</strong></span>
-                    <span>Prediksi Benar: <strong>{{ $confusionMatrix['correct'] }}</strong></span>
+                    <span>Klasifikasi Benar: <strong>{{ $confusionMatrix['correct'] }}</strong></span>
                 </div>
             @else
                 <div class="p-8 text-center text-gray-400 text-xs">
@@ -159,7 +159,7 @@
 
             <div class="mt-6 pt-4 border-t border-gray-100">
                 <a href="{{ route('prediction.create') }}" class="w-full py-2.5 px-4 rounded-xl bg-gray-900 text-white text-xs font-semibold hover:bg-black transition flex items-center justify-center gap-2">
-                    Lakukan Uji Coba Prediksi dengan Model Ini
+                    Lakukan Uji Coba Klasifikasi dengan Model Ini
                 </a>
             </div>
         </div>
@@ -184,7 +184,7 @@
                             <th class="py-3 px-4 font-semibold">Pekerjaan</th>
                             <th class="py-3 px-4 font-semibold">Pendapatan</th>
                             <th class="py-3 px-4 font-semibold">Aktual</th>
-                            <th class="py-3 px-4 font-semibold">Prediksi RF</th>
+                            <th class="py-3 px-4 font-semibold">Klasifikasi RF</th>
                             <th class="py-3 px-4 font-semibold">Keyakinan</th>
                             <th class="py-3 px-6 font-semibold text-right">Kesesuaian</th>
                         </tr>

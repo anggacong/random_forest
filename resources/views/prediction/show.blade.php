@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Hasil Prediksi Kasus')
-@section('page_title', 'Hasil Prediksi Random Forest')
+@section('title', 'Hasil Klasifikasi Kasus')
+@section('page_title', 'Hasil Klasifikasi Random Forest')
 
 @section('content')
 <div class="space-y-8 max-w-4xl mx-auto">
@@ -31,7 +31,7 @@
                         Potensi Perceraian Tinggi
                     </h2>
                     <p class="text-xs sm:text-sm text-gray-500 mt-2 max-w-xl">
-                        Berdasarkan ensemble voting dari pohon-pohon keputusan Random Forest, karakteristik pasangan pada kasus pernikahan dini ini diprediksi mengarah pada status <strong>Cerai</strong>.
+                        Berdasarkan ensemble voting dari pohon-pohon keputusan Random Forest, karakteristik pasangan pada kasus pernikahan dini ini diklasifikasikan mengarah pada status <strong>Cerai</strong>.
                     </p>
                 @else
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-emerald-600 tracking-tight flex items-center gap-3">
