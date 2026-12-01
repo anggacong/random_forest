@@ -79,25 +79,6 @@ class PreprocessingController extends Controller
         ));
     }
 
-    // Aksi: Hapus Data Duplikat
-    public function removeDuplicates()
-    {
-        // Ambil ID data unik pertama dari setiap grup data identik
-        $uniqueIds = DB::table('datasets')
-            ->select(DB::raw('MIN(id) as id'))
-            ->groupBy('usia_menikah', 'pendidikan', 'pekerjaan', 'pendapatan', 'status_pernikahan')
-            ->pluck('id')
-            ->toArray();
-
-        $beforeCount = Dataset::count();
-        Dataset::whereNotIn('id', $uniqueIds)->delete();
-        $afterCount = Dataset::count();
-        $deletedCount = $beforeCount - $afterCount;
-
-        return redirect()->route('preprocessing.index')
-            ->with('success', "Penghapusan duplikat selesai. Sebanyak {$deletedCount} data duplikat berhasil dihapus!");
-    }
-
     // Aksi: Bersihkan / Tangani Missing Value
     public function handleMissingValues(Request $request)
     {

@@ -26,7 +26,6 @@ Route::prefix('dataset')->name('dataset.')->group(function () {
 // Preprocessing Data Routes
 Route::prefix('preprocessing')->name('preprocessing.')->group(function () {
     Route::get('/', [PreprocessingController::class, 'index'])->name('index');
-    Route::post('/remove-duplicates', [PreprocessingController::class, 'removeDuplicates'])->name('remove-duplicates');
     Route::post('/handle-missing', [PreprocessingController::class, 'handleMissingValues'])->name('handle-missing');
 });
 
